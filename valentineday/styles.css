@@ -1,0 +1,72 @@
+.root-fix{}
+:root{
+  --bg:#fff6f8; --card:#ffffff; --accent:#ff6f91; --muted:#6b6b6b;
+  --accent-2:#ffd7e0; --max-width:1000px;
+}
+*{box-sizing:border-box}
+body{font-family:Inter,system-ui,Segoe UI,Arial;background:var(--bg);margin:0;color:#222}
+.site-header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:linear-gradient(90deg,#fff,#ffeef4);border-bottom:1px solid rgba(0,0,0,0.04)}
+.brand{margin:0;font-size:1.2rem}
+.nav .nav-btn{background:none;border:none;padding:8px 10px;margin:0 4px;border-radius:8px;cursor:pointer}
+.nav .nav-btn.active{background:rgba(255,77,109,0.12);color:var(--accent)}
+#app{max-width:var(--max-width);margin:28px auto;padding:0 16px}
+.hero{background:linear-gradient(180deg,#fff,#fffbfc);padding:48px;border-radius:14px;box-shadow:0 6px 18px rgba(255,77,109,0.06);text-align:center}
+.hero{background-image:radial-gradient(circle at 10% 10%, rgba(255,110,145,0.06) 0, transparent 20%), radial-gradient(circle at 90% 90%, rgba(255,180,200,0.05) 0, transparent 18%)}
+.hero h2{margin:0 0 8px;font-size:1.6rem}
+.hero p{margin:0 0 18px;color:var(--muted)}
+.hero-actions button{background:var(--accent);color:#fff;border:none;padding:10px 18px;border-radius:10px;cursor:pointer}
+.section-title{font-size:1.25rem;margin:8px 0 14px}
+.timeline-list{display:flex;flex-direction:column;gap:12px}
+.timeline-item{display:flex;gap:12px;align-items:flex-start;background:var(--card);padding:12px;border-radius:12px;box-shadow:0 6px 12px rgba(0,0,0,0.03)}
+.timeline-item .thumb{width:84px;height:84px;border-radius:10px;background:linear-gradient(135deg,#ffdbe6,#fff);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent)}
+.timeline-item .meta{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.card{background:var(--card);padding:10px;border-radius:10px;box-shadow:0 6px 12px rgba(0,0,0,0.03);display:flex;flex-direction:column;gap:8px}
+.card .img{height:140px;border-radius:8px;background:linear-gradient(135deg,#ffeef4,#fff);display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:1.2rem}
+.messages-list{display:flex;flex-direction:column;gap:10px}
+.message{background:var(--card);padding:12px;border-radius:10px;box-shadow:0 6px 12px rgba(0,0,0,0.03);display:flex;gap:10px}
+.message img{width:84px;height:84px;object-fit:cover;border-radius:8px}
+.upload-form{display:flex;flex-direction:column;gap:8px;max-width:520px}
+.upload-form label{display:flex;flex-direction:column;gap:6px}
+.form-actions{display:flex;gap:8px}
+.form-actions button{background:var(--accent);color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer}
+.hint{color:var(--muted)}
+.site-footer{text-align:center;padding:14px;color:var(--muted)}
+.envelope-wrap{display:flex;align-items:center;gap:20px;flex-direction:column;margin:12px 0}
+.envelope{width:320px;height:200px;background:linear-gradient(180deg,#fff,#fff0f2);border-radius:10px;position:relative;box-shadow:0 10px 30px rgba(255,110,145,0.08);overflow:hidden;border:1px solid rgba(255,110,145,0.08)}
+.envelope .flap{position:absolute;left:0;right:0;height:60%;top:0;background:linear-gradient(180deg,#ffdfe6,#fff);transform-origin:top center;transition:transform .6s ease;z-index:2}
+.envelope .letter{position:absolute;left:12px;right:12px;top:26%;bottom:12px;background:transparent;padding:12px;color:#6b2740;overflow:auto}
+.envelope.open .flap{transform:rotateX(180deg)}
+.envelope.open .letter{top:6%;}
+.envelope-actions{margin:8px 0;display:flex;gap:8px}
+.teddy{font-size:48px;transform:translateY(-6px)}
+.editor textarea{width:100%;max-width:640px;padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.06)}
+
+/* Decorative hearts */
+body::before{content:'';position:fixed;left:-60px;top:20%;width:260px;height:260px;background:radial-gradient(circle at 30% 30%, rgba(255,110,145,0.12), transparent 30%), radial-gradient(circle at 70% 70%, rgba(255,180,200,0.06), transparent 30%);border-radius:50%;pointer-events:none;transform:rotate(12deg)}
+body::after{content:'❤';position:fixed;right:12px;bottom:12px;font-size:42px;color:var(--accent);opacity:0.12;pointer-events:none}
+
+/* Slideshow modal */
+.slideshow-modal{position:fixed;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.55),rgba(0,0,0,0.6));display:flex;align-items:center;justify-content:center;z-index:120}
+.slideshow-content{width:min(920px,94vw);max-width:920px;background:linear-gradient(180deg,#fff,#fff8fb);padding:12px;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,0.4);position:relative;overflow:hidden}
+.slides{display:flex;align-items:center;justify-content:center;height:420px;gap:12px}
+.slide{flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:20px;border-radius:10px;background:linear-gradient(180deg,#fff,#fff0f6);min-width:200px}
+.slide img{max-width:100%;max-height:360px;border-radius:10px;object-fit:cover}
+.slide .slide-title{margin-top:10px;font-weight:700;color:#6b2740}
+.slideshow-controls{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.slideshow-controls button{background:rgba(255,110,145,0.95);color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer}
+.slide-counter{color:var(--muted)}
+
+/* Floating hearts animation */
+.floating-heart{position:fixed;pointer-events:none;opacity:0.9;font-size:18px;animation:floatUp 6s linear infinite}
+@keyframes floatUp{0%{transform:translateY(0) scale(0.9);opacity:0.9}50%{opacity:0.6}100%{transform:translateY(-220px) scale(1.1);opacity:0}}
+
+/* Teddy bounce when envelope opens */
+.teddy{transition:transform .36s ease}
+.envelope.open .teddy{animation:bounce 900ms ease 1}
+@keyframes bounce{0%{transform:translateY(0)}30%{transform:translateY(-12px)}60%{transform:translateY(3px)}100%{transform:translateY(0)}}
+
+/* Page fade transition */
+.page{opacity:0;transform:translateY(6px);transition:opacity .36s ease, transform .36s ease}
+.page.visible{opacity:1;transform:translateY(0)}
+@media (max-width:600px){.timeline-item{flex-direction:column;align-items:stretch}.nav{display:flex;overflow:auto;padding-left:8px}}

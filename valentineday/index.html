@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>For my nunu — Happy Valentine's</title>
+	<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+	<div id="slideshowModal" class="slideshow-modal" aria-hidden="false">
+		<div class="slideshow-content">
+			<div id="slides" class="slides"></div>
+			<div class="slideshow-controls">
+				<div id="slideCounter" class="slide-counter">1 / 1</div>
+				<button id="skipSlideshow">Skip</button>
+			</div>
+		</div>
+	</div>
+
+	<header class="site-header">
+		<h1 class="brand">For my nunu ❤️</h1>
+		<nav class="nav">
+			<button data-target="home" class="nav-btn active">Home</button>
+			<button data-target="timeline" class="nav-btn">Timeline</button>
+			<button data-target="moments" class="nav-btn">Moments</button>
+			<button data-target="messages" class="nav-btn">Messages</button>
+			<button data-target="envelope" class="nav-btn">Envelope</button>
+			<button data-target="upload" class="nav-btn">Upload</button>
+			<!-- Removed Timeline button -->
+		</nav>
+	</header>
+
+	<main id="app">
+		<section class="page" id="home" data-title="Home">
+			<div class="hero">
+				<h2>Happy 21st Birthday, my love! 🎂</h2>
+				<p>Today you turn 21, and I feel so lucky to celebrate this special day with you. I want to spend the rest of my life by your side, making memories and loving you more every day.<br><br>Stories, photos, and messages from when we met to today — all for you, my nunu.</p>
+				<div class="hero-actions">
+					<button id="startBtn">See our memories</button>
+				</div>
+			</div>
+		</section>
+
+
+		<section class="page" id="timeline" data-title="Timeline">
+			<h2 class="section-title">Our Story — Moments</h2>
+			<div id="timelineList" class="timeline-list"></div>
+		</section>
+
+		<section class="page" id="moments" data-title="Moments">
+			<h2 class="section-title">Moments Gallery</h2>
+			<div id="momentsGrid" class="grid"></div>
+		</section>
+
+		<section class="page" id="messages" data-title="Messages">
+			<h2 class="section-title">Heartfelt Messages</h2>
+			<div id="messagesList" class="messages-list"></div>
+			<p class="hint">Want to add messages now? Use the Upload page.</p>
+		</section>
+
+		<section class="page" id="envelope" data-title="Envelope">
+			<h2 class="section-title">An Envelope Just For You</h2>
+			<div class="envelope-wrap">
+				<div class="teddy">🧸</div>
+				<div class="envelope" id="envelopeEl">
+					<div class="flap"></div>
+					<div class="letter" id="letterContent">Click open to reveal your letter — paste or edit your heartfelt words in the editor.</div>
+				</div>
+			</div>
+			<div class="envelope-actions">
+				<button id="openEnvelopeBtn">Open Envelope</button>
+				<button id="editLetterBtn">Edit Letter</button>
+				<div id="envelopeCountdown" class="hint" style="margin-left:12px"></div>
+			</div>
+			<div id="editor" class="editor" style="display:none">
+				<textarea id="letterInput" rows="8" placeholder="Write your letter here..."></textarea>
+				<div class="form-actions"><button id="saveLetterBtn">Save Letter</button></div>
+			</div>
+		</section>
+
+		<section class="page" id="upload" data-title="Upload">
+			<h2 class="section-title">Add a Message</h2>
+			<form id="uploadForm" class="upload-form">
+				<label>Title <input name="title" required></label>
+				<label>Message <textarea name="text" rows="4" required></textarea></label>
+				<label>Attach photo (optional) <input name="photo" type="file" accept="image/*"></label>
+				<div class="form-actions">
+					<button type="submit">Save message</button>
+					<button type="button" id="exportBtn">Export JSON</button>
+					<input id="importInput" type="file" accept="application/json" style="display:none">
+					<button type="button" id="importBtn">Import JSON</button>
+				</div>
+			</form>
+		</section>
+	</main>
+
+	<footer class="site-footer">Made with love — happy Valentine's Day</footer>
+
+	<script src="script.js"></script>
+</body>
+</html>
